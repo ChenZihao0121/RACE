@@ -1908,11 +1908,11 @@ def main():
     if args.output is None and args.rescore:
         args.output = args.rescore
     elif args.output is None:
-        os.makedirs("./results", exist_ok=True)
         model_short = os.path.basename(args.model_name).replace("/", "_")
         input_suffix = f"_{args.input_type}" if args.input_type != "image" else ""
         race_suffix = "_race" if args.playbook else ""
         args.output = f"./results/{args.task}_{model_short}_{args.dataset}_{args.mode}{input_suffix}{race_suffix}.json"
+    os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
 
     # --- Load RACE playbook ---
     playbook_text = None
