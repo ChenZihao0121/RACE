@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "race-context"
+version = "0.1.0"
+description = "RACE: rule-aware context evolution for tool-using agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=1.30",
+  "pandas>=2.0",
+  "pillow>=10.0",
+  "requests>=2.31",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+huggingface = ["datasets>=2.18", "huggingface_hub>=0.23"]
+monitoring = ["wandb>=0.17"]
+
+[project.scripts]
+race-train = "race.train:main"
+race-evaluate = "race.test:main"
+gdvbench-evaluate = "race.benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["race*"]
+
+[tool.pytest.ini_options]
+testpaths = ["race/tests"]
