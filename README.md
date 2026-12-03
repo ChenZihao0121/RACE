@@ -274,5 +274,14 @@ PLAYBOOK_PATH=results/retro/<run>/final_playbook.md \
 
 ## Citation
 
-Please cite the RACE paper and the original benchmark or tool used in each
-experiment.
+```bibtex
+@misc{chen2026raceruleevolvingagenticcontext,
+  title={RACE: Rule-evolving Agentic Context Engineering},
+  author={Zihao Chen and Xiangyue Zhao and Peilin Zhao},
+  year={2026},
+  eprint={2612.03366},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2612.03366},
+}
+```
